@@ -1,0 +1,235 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 8s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-emerald-500 selection:text-white flex flex-col justify-center">
+
+    <!-- Ambient Background Glow -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-purple-600/25 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-[25%] right-[-10%] w-72 h-72 sm:w-96 sm:h-96 bg-emerald-500/20 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-blue-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto px-4 py-12 flex flex-col items-center">
+        
+        <!-- Profile Header -->
+        <header class="text-center w-full mb-8">
+            <div class="relative inline-block group mb-4">
+                <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-purple-600 rounded-full blur opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                <img 
+                    id="profile-avatar" 
+                    src="https://placehold.co/150x150/0f172a/34d399?text=YN" 
+                    alt="Profile Avatar" 
+                    onerror="this.src='https://placehold.co/150x150/0f172a/34d399?text=YN'"
+                    class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-slate-800 shadow-2xl mx-auto"
+                >
+                <span class="absolute bottom-1 right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
+            </div>
+
+            <h1 id="profile-name" class="text-2xl font-bold tracking-tight text-white mb-0.5 flex items-center justify-center gap-1.5"></h1>
+            <p id="profile-handle" class="text-slate-400 text-sm font-medium"></p>
+        </header>
+
+        <!-- Featured WhatsApp Group Card -->
+        <section class="w-full mb-6" aria-label="WhatsApp Group">
+            <div class="relative rounded-2xl p-[1px] bg-gradient-to-r from-emerald-500/80 via-green-400/80 to-teal-500/80 shadow-lg shadow-emerald-500/15 hover:shadow-emerald-500/30 transition-all duration-300">
+                <div class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h2 id="wa-title" class="font-semibold text-white text-base truncate">WhatsApp Group</h2>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a 
+                            id="wa-join-btn" 
+                            href="#" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2 px-4 rounded-xl text-sm transition-all duration-200 active:scale-95 flex items-center gap-1.5"
+                        >
+                            <span>Join</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                        
+                        <button 
+                            id="wa-copy-btn" 
+                            type="button"
+                            onclick="copyWhatsAppLink()"
+                            aria-label="Copy Link"
+                            class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition-all duration-200 active:scale-95 flex items-center justify-center text-sm"
+                        >
+                            <i id="copy-icon" class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media Links -->
+        <section class="w-full" aria-label="Social Links">
+            <div id="social-links-container" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Copy Feedback Toast -->
+    <div 
+        id="toast" 
+        role="status"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-slate-800/95 backdrop-blur-md text-white px-4 py-2.5 rounded-xl border border-emerald-500/40 shadow-2xl transition-all duration-300 opacity-0 translate-y-4 pointer-events-none text-sm font-medium"
+    >
+        <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
+        <span>Copied</span>
+    </div>
+
+    <script>
+        // Edit your profile details and links below
+        const USER_CONFIG = {
+            name: "Kashfian",
+            handle: "@mdkashfianbhuiyan",
+            verified: true,
+            avatar: "https://placehold.co/200x200/0f172a/34d399?text=K",
+            whatsappTitle: "WhatsApp Group",
+            whatsappLink: "https://chat.whatsapp.com/Fvrvw8FvO2s3wMnBXM39um?s=cl&p=a&iam=2",
+            socials: [
+                {
+                    name: "Instagram",
+                    url: "https://www.instagram.com/mdkashfianbhuiyan?evlk=MTF3OTNmMDEzaHZyaQ==",
+                    icon: "fa-brands fa-instagram",
+                    iconStyle: "bg-pink-500/15 text-pink-400 border-pink-500/20",
+                    hoverStyle: "hover:border-pink-500/50"
+                },
+                {
+                    name: "TikTok",
+                    url: "https://www.tiktok.com/@12blackcurly14?_r=1&_t=ZS-9CE0nTBy36H",
+                    icon: "fa-brands fa-tiktok",
+                    iconStyle: "bg-cyan-500/15 text-cyan-300 border-cyan-500/20",
+                    hoverStyle: "hover:border-cyan-400/50"
+                },
+                {
+                    name: "Facebook",
+                    url: "https://www.facebook.com/share/1cppC8hBjB/",
+                    icon: "fa-brands fa-facebook-f",
+                    iconStyle: "bg-blue-500/15 text-blue-400 border-blue-500/20",
+                    hoverStyle: "hover:border-blue-500/50"
+                }
+            ]
+        };
+
+        function renderPage() {
+            try {
+                document.title = USER_CONFIG.name;
+
+                const nameEl = document.getElementById('profile-name');
+                nameEl.innerHTML = `<span>${USER_CONFIG.name}</span>` + 
+                    (USER_CONFIG.verified ? `<i class="fa-solid fa-circle-check text-sky-400 text-base"></i>` : '');
+
+                document.getElementById('profile-handle').textContent = USER_CONFIG.handle;
+                document.getElementById('profile-avatar').src = USER_CONFIG.avatar;
+
+                document.getElementById('wa-title').textContent = USER_CONFIG.whatsappTitle;
+                document.getElementById('wa-join-btn').href = USER_CONFIG.whatsappLink;
+
+                const container = document.getElementById('social-links-container');
+                container.innerHTML = '';
+
+                USER_CONFIG.socials.forEach(item => {
+                    const card = document.createElement('a');
+                    card.href = item.url;
+                    card.target = "_blank";
+                    card.rel = "noopener noreferrer";
+                    card.className = `group flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 ${item.hoverStyle} transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800/70 active:scale-[0.99]`;
+
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-10 h-10 rounded-xl ${item.iconStyle} border flex items-center justify-center text-lg shrink-0 transition-transform duration-300 group-hover:scale-110">
+                                <i class="${item.icon}"></i>
+                            </div>
+                            <span class="font-medium text-slate-100 text-base truncate">${item.name}</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-300 shrink-0 mr-1"></i>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        let toastTimer;
+        function copyWhatsAppLink() {
+            const copyIcon = document.getElementById('copy-icon');
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = USER_CONFIG.whatsappLink;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyIcon.className = 'fa-solid fa-check text-emerald-400';
+                setTimeout(() => {
+                    copyIcon.className = 'fa-regular fa-copy';
+                }, 2000);
+
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-4');
+                }, 2000);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', renderPage);
+    </script>
+</body>
+</html>
+```
